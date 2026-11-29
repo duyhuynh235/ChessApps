@@ -1,5 +1,7 @@
 package com.chess.exception;
 
-public class GameOverException {
-
+public class GameOverException extends RuntimeException{
+    public GameOverException(String message){
+        super(message);
+    }
 }
