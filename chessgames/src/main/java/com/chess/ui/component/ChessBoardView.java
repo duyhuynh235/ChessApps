@@ -1,5 +1,6 @@
 package com.chess.ui.component;
 
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -11,13 +12,15 @@ import com.chess.util.Constants;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 /**
  * Custom JavaFX component representing an 8x8 chessboard grid.
  * <p>
  * This view is decoupled from the game engine and {@code Board} model:
- * it queries pieces via a {@link Function} and reports user clicks via a {@link Consumer},
+ * it queries pieces via a {@link Function} and reports user clicks via a
+ * {@link Consumer},
  * allowing reuse across both live gameplay and replay screens.
  */
 public class ChessBoardView extends GridPane {
@@ -29,7 +32,8 @@ public class ChessBoardView extends GridPane {
     private Consumer<Position> onSquareClick;
 
     /**
-     * Constructs a new {@code ChessBoardView} and initializes the 8x8 grid of square cells.
+     * Constructs a new {@code ChessBoardView} and initializes the 8x8 grid of
+     * square cells.
      */
     public ChessBoardView() {
         initBoard();
@@ -43,7 +47,8 @@ public class ChessBoardView extends GridPane {
         for (int row = 0; row < Constants.BOARD_SIZE; row++) {
             for (int col = 0; col < Constants.BOARD_SIZE; col++) {
                 StackPane cell = new StackPane();
-                // Lock min, pref, and max sizes so every square stays uniform regardless of content
+                // Lock min, pref, and max sizes so every square stays uniform regardless of
+                // content
                 cell.setPrefSize(Constants.TILE_SIZE, Constants.TILE_SIZE);
                 cell.setMinSize(Constants.TILE_SIZE, Constants.TILE_SIZE);
                 cell.setMaxSize(Constants.TILE_SIZE, Constants.TILE_SIZE);
@@ -77,9 +82,11 @@ public class ChessBoardView extends GridPane {
 
     /**
      * Redraws all 64 squares by querying the current piece at each position.
-     * Clears previous nodes and resets base square colors before placing piece images.
+     * Clears previous nodes and resets base square colors before placing piece
+     * images.
      *
-     * @param pieceProvider function mapping a {@link Position} to its {@link Piece}, or {@code null} if empty
+     * @param pieceProvider function mapping a {@link Position} to its
+     *                      {@link Piece}, or {@code null} if empty
      */
     public void render(Function<Position, Piece> pieceProvider) {
         for (int row = 0; row < Constants.BOARD_SIZE; row++) {
@@ -98,7 +105,8 @@ public class ChessBoardView extends GridPane {
                     pieceView.setFitHeight(size);
                     pieceView.setPreserveRatio(true);
 
-                    // Let mouse clicks pass through the image directly to the underlying StackPane cell
+                    // Let mouse clicks pass through the image directly to the underlying StackPane
+                    // cell
                     pieceView.setMouseTransparent(true);
 
                     cell.getChildren().add(pieceView);
@@ -110,7 +118,8 @@ public class ChessBoardView extends GridPane {
     /**
      * Highlights the square at the given position as currently selected.
      *
-     * @param pos the board position to highlight; ignored if {@code null} or out of bounds
+     * @param pos the board position to highlight; ignored if {@code null} or out of
+     *            bounds
      */
     public void highlightSelected(Position pos) {
         if (pos == null || !pos.isValid()) {
@@ -120,8 +129,10 @@ public class ChessBoardView extends GridPane {
     }
 
     /**
-     * Clears all selection highlights and legal-move indicator dots across the board,
-     * restoring each square's alternating base color while keeping piece images intact.
+     * Clears all selection highlights and legal-move indicator dots across the
+     * board,
+     * restoring each square's alternating base color while keeping piece images
+     * intact.
      */
     public void clearHighlights() {
         for (int row = 0; row < Constants.BOARD_SIZE; row++) {
@@ -145,6 +156,22 @@ public class ChessBoardView extends GridPane {
     private void applyBaseColor(StackPane cell, int row, int col) {
         String color = ((row + col) % 2 == 0) ? LIGHT_COLOR : DARK_COLOR;
         cell.setStyle("-fx-background-color: " + color + ";");
+    }
+
+    public void highlightLegalMoves(List<Position> positions) {
+        if (positions == null) {
+            return;
+        }
+        for (Position position : positions) {
+            if (!position.isValid()) {
+                continue;
+            }
+            Circle dot = new Circle(Constants.TILE_SIZE * 0.16);
+            dot.setFill(Color.rgb(0, 0, 0, 0.25));
+            dot.setMouseTransparent(true);
+            cells[position.getRow()][position.getCol()].getChildren().add(dot);
+        }
+
     }
 
 }
