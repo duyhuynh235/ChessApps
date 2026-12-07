@@ -2,9 +2,11 @@ package com.chess.ui;
 
 import java.net.URL;
 
+import com.chess.storage.GameRecord;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class SceneManager {
@@ -13,20 +15,30 @@ public class SceneManager {
     public static void init(Stage stage) {
         primaryStage = stage;
         primaryStage.setTitle("Chess Game");
-        primaryStage.setResizable(false);
+        primaryStage.setResizable(true);
+        primaryStage.setMinWidth(720);
+        primaryStage.setMinHeight(560);
+
+        Scene scene = new Scene(new Pane(), 960, 720);
+        URL cssURL = SceneManager.class.getResource("/com/chess/css/style.css");
+        if (cssURL != null) {
+            scene.getStylesheets().add(cssURL.toExternalForm());
+        }
+        primaryStage.setScene(scene);
     }
 
     public static void showMenu() {
-        loadScene("/com/chess/fxml/menu.fxml",800,600);
+        loadScene("/com/chess/fxml/menu.fxml");
     }
 
     public static void showGame(){
-        loadScene("/com/chess/fxml/game.fxml",960,720);
+        loadScene("/com/chess/fxml/game.fxml");
     }
     public static void showHistory() {
-        loadScene("/com/chess/fxml/history.fxml", 800, 600);
+        loadScene("/com/chess/fxml/history.fxml");
     }
-    private static void loadScene(String fxmlPath, int width, int height) {
+    public static void showReplay(GameRecord record){loadScene("/com/chess/fxml/replay.fxml");}
+    private static void loadScene(String fxmlPath) {
         try {
             URL fxmUrl = SceneManager.class.getResource(fxmlPath);
             if (fxmUrl == null) {
@@ -34,15 +46,7 @@ public class SceneManager {
             }
 
             Parent root = FXMLLoader.load(fxmUrl);
-            Scene scene = new Scene(root);
-
-            URL cssURL = SceneManager.class.getResource("/com/chess/css/style.css");
-            if (cssURL != null) {
-                scene.getStylesheets().add(cssURL.toExternalForm());
-            }
-            primaryStage.setScene(scene);
-            primaryStage.sizeToScene();
-            primaryStage.centerOnScreen();
+            primaryStage.getScene().setRoot(root);
             primaryStage.show();
         } catch (Exception e) {
             throw new RuntimeException("Error while loading screen: " + fxmlPath, e);

@@ -2,9 +2,13 @@ package com.chess.ui.controller;
 
 import com.chess.engine.GameEngine;
 import com.chess.model.*;
+import com.chess.storage.GameHistoryManager;
 import com.chess.ui.SceneManager;
 import com.chess.ui.component.ChessBoardView;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.NumberBinding;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
@@ -22,16 +26,27 @@ public class GameBoardController {
     @FXML private ListView<String> moveHistoryList;
 
     private final GameEngine engine = new GameEngine();
+    private final GameHistoryManager historyManager = new GameHistoryManager();
     private ChessBoardView boardView;
 
     private Position selectedPos = null;
     private List<Move> currentLegalMoves = List.of();
-
     @FXML
     public void initialize(){
         boardView = new ChessBoardView();
         boardView.setOnSquareClick(this::handleSquareClick);
+        boardContainer.setMinSize(0, 0);
         boardContainer.getChildren().add(boardView);
+
+        // Keep the chessboard 1:1 square inside boardContainer when the window resizes
+        NumberBinding boardSize = Bindings.min(
+                boardContainer.widthProperty(),
+                boardContainer.heightProperty()
+        );
+        boardView.prefWidthProperty().bind(boardSize);
+        boardView.prefHeightProperty().bind(boardSize);
+        boardView.maxWidthProperty().bind(boardSize);
+        boardView.maxHeightProperty().bind(boardSize);
 
         engine.startNewGame();
         refreshUI();
@@ -50,6 +65,13 @@ public class GameBoardController {
 
         if(!matchingMoves.isEmpty()){
             Move chosenMove = (matchingMoves.size() > 1) ? askPromotionChoice(matchingMoves) : matchingMoves.get(0);
+            engine.makeMove(chosenMove);
+            clearSelection();
+            refreshUI();
+            checkGameOver();
+        }  else {
+            clearSelection();
+            selectPieceAt(clickPos);
         }
     }
 
@@ -59,7 +81,9 @@ public class GameBoardController {
             selectedPos = pos;
             currentLegalMoves = engine.getLegalMoveForSquare(pos);
             boardView.highlightSelected(pos);
-
+            List<Position> targetPosition = currentLegalMoves.stream()
+                            .map(Move::getTo).collect(Collectors.toList());
+            boardView.highlightLegalMoves(targetPosition);
         }
     }
 
@@ -97,6 +121,8 @@ public class GameBoardController {
     private void checkGameOver(){
         GameStatus status = engine.getStatus();
         if(status == GameStatus.CHECKMATE || status == GameStatus.STALEMATE || status == GameStatus.DRAW){
+            // To save match in data/history.json
+            historyManager.saveGame(engine.getResult(),engine.getMoveHistory());
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Match ended");
             alert.setHeaderText(status.toString());

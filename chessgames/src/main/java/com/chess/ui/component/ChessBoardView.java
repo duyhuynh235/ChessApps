@@ -10,7 +10,9 @@ import com.chess.util.AssetManager;
 import com.chess.util.Constants;
 
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -44,14 +46,23 @@ public class ChessBoardView extends GridPane {
      * applies alternating checkerboard colors, and attaches mouse-click handlers.
      */
     private void initBoard() {
+        double percent = 100.0 / Constants.BOARD_SIZE;
+        for (int i = 0; i < Constants.BOARD_SIZE; i++) {
+            ColumnConstraints colConst = new ColumnConstraints();
+            colConst.setPercentWidth(percent);
+            getColumnConstraints().add(colConst);
+
+            RowConstraints rowConst = new RowConstraints();
+            rowConst.setPercentHeight(percent);
+            getRowConstraints().add(rowConst);
+        }
+
         for (int row = 0; row < Constants.BOARD_SIZE; row++) {
             for (int col = 0; col < Constants.BOARD_SIZE; col++) {
                 StackPane cell = new StackPane();
-                // Lock min, pref, and max sizes so every square stays uniform regardless of
-                // content
+                // Allow each square to shrink or grow freely within the GridPane percentage constraints
                 cell.setPrefSize(Constants.TILE_SIZE, Constants.TILE_SIZE);
-                cell.setMinSize(Constants.TILE_SIZE, Constants.TILE_SIZE);
-                cell.setMaxSize(Constants.TILE_SIZE, Constants.TILE_SIZE);
+                cell.setMinSize(0, 0);
 
                 applyBaseColor(cell, row, col);
 
@@ -99,10 +110,9 @@ public class ChessBoardView extends GridPane {
                 if (piece != null) {
                     ImageView pieceView = new ImageView(
                             AssetManager.getPieceImage(piece.getColor(), piece.getType()));
-                    // Scale piece slightly smaller than the tile for clean visual padding
-                    double size = Constants.TILE_SIZE * 0.85;
-                    pieceView.setFitWidth(size);
-                    pieceView.setFitHeight(size);
+                    // Scale piece dynamically to 85% of the square's current size
+                    pieceView.fitWidthProperty().bind(cell.widthProperty().multiply(0.85));
+                    pieceView.fitHeightProperty().bind(cell.heightProperty().multiply(0.85));
                     pieceView.setPreserveRatio(true);
 
                     // Let mouse clicks pass through the image directly to the underlying StackPane
@@ -166,10 +176,12 @@ public class ChessBoardView extends GridPane {
             if (!position.isValid()) {
                 continue;
             }
-            Circle dot = new Circle(Constants.TILE_SIZE * 0.16);
+            StackPane cell = cells[position.getRow()][position.getCol()];
+            Circle dot = new Circle();
+            dot.radiusProperty().bind(cell.widthProperty().multiply(0.16));
             dot.setFill(Color.rgb(0, 0, 0, 0.25));
             dot.setMouseTransparent(true);
-            cells[position.getRow()][position.getCol()].getChildren().add(dot);
+            cell.getChildren().add(dot);
         }
 
     }
