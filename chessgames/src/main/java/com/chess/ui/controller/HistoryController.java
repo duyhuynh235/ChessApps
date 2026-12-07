@@ -39,10 +39,12 @@ public class HistoryController {
 
     @FXML
     private void handleReplay(){
-        GameRecord selected =  historyListView.getSelectionModel().getSelectedItem();
-        if(selected!=null){
+        GameRecord selected = historyListView.getSelectionModel().getSelectedItem();
+        if (selected == null) {
             showWarning("Please select a game to replay.");
+            return;
         }
+        SceneManager.showReplay(selected);
     }
 
     @FXML

@@ -1,14 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+            fx:controller="com.chess.ui.controller.ReplayController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
 
-</AnchorPane>
+    <center>
+        <StackPane fx:id="boardContainer" alignment="CENTER"/>
+    </center>
+
+    <right>
+        <VBox spacing="12" prefWidth="260" alignment="TOP_CENTER">
+            <padding>
+                <Insets left="20"/>
+            </padding>
+
+            <Label fx:id="lblInfo" text="Replay" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblStep" text="Move: 0 / 0" style="-fx-font-size: 14px;"/>
+
+            <ListView fx:id="moveListView" VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="8" alignment="CENTER">
+                <Button fx:id="btnFirst" text="⏮" prefWidth="52" onAction="#handleFirst"/>
+                <Button fx:id="btnPrev"  text="◀" prefWidth="52" onAction="#handlePrev"/>
+                <Button fx:id="btnNext"  text="▶" prefWidth="52" onAction="#handleNext"/>
+                <Button fx:id="btnLast"  text="⏭" prefWidth="52" onAction="#handleLast"/>
+            </HBox>
+
+            <Button text="Back to History" prefWidth="230" onAction="#handleBackToHistory"/>
+        </VBox>
+    </right>
+</BorderPane>

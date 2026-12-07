@@ -3,6 +3,7 @@ package com.chess.ui;
 import java.net.URL;
 
 import com.chess.storage.GameRecord;
+import com.chess.ui.controller.ReplayController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -37,7 +38,24 @@ public class SceneManager {
     public static void showHistory() {
         loadScene("/com/chess/fxml/history.fxml");
     }
-    public static void showReplay(GameRecord record){loadScene("/com/chess/fxml/replay.fxml");}
+    public static void showReplay(GameRecord record){
+        try {
+            URL fxmlUrl = SceneManager.class.getResource("/com/chess/fxml/replay.fxml");
+            if (fxmlUrl == null) {
+                throw new IllegalStateException("Not found FXML file: /com/chess/fxml/replay.fxml");
+            }
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+
+            ReplayController controller = loader.getController();
+            controller.setGameRecord(record);
+
+            primaryStage.getScene().setRoot(root);
+            primaryStage.show();
+        } catch (Exception e) {
+            throw new RuntimeException("Error while loading replay screen", e);
+        }
+    }
     private static void loadScene(String fxmlPath) {
         try {
             URL fxmUrl = SceneManager.class.getResource(fxmlPath);
