@@ -17,7 +17,7 @@ public class GameEngine {
     private UndoManager undoManager = new UndoManager();
 
     public GameEngine() {
-        state = GameState.newGame();
+        startNewGame();
     }
 
     public void startNewGame() {

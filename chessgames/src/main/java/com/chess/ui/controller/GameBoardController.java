@@ -5,6 +5,7 @@ import com.chess.model.*;
 import com.chess.storage.GameHistoryManager;
 import com.chess.ui.SceneManager;
 import com.chess.ui.component.ChessBoardView;
+import com.chess.ui.component.PromotionDialog;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.NumberBinding;
 import javafx.fxml.FXML;
@@ -100,7 +101,7 @@ public class GameBoardController {
         dialog.setHeaderText("Choose piece to promotion:");
         dialog.setContentText("Pieces: ");
 
-        PieceType selectedType = dialog.showAndWait().orElse(PieceType.QUEEN);
+        PieceType selectedType = PromotionDialog.show(engine.getCurrentTurn());
         return promotionMoves.stream().filter(m->m.getPromotion() == selectedType).findFirst().orElse(promotionMoves.get(0));
     }
 
@@ -115,6 +116,9 @@ public class GameBoardController {
         List<Move> history = engine.getMoveHistory();
         for (int i = 0; i < history.size(); i++) {
             moveHistoryList.getItems().add((i+1) + ". " + history.get(i).toString());
+        }
+        if (!history.isEmpty()) {
+            moveHistoryList.scrollTo(history.size() - 1);
         }
     }
 
