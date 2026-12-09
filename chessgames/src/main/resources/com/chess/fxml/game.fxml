@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.chess.ui.controller.GameBoardController">
+            <padding>
+                <Insets top="20" right="20" left="20" bottom="20"/>
+            </padding>
+    <center>
+        <StackPane fx:id="boardContainer" alignment="CENTER"/>
+    </center>
+
+    <right>
+        <VBox spacing="12" prefWidth="260" alignment="TOP_CENTER">
+            <padding>
+                <Insets left="20"/>
+            </padding>
+            <Label fx:id="lblTurn" text="Turn: White" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+            <Label fx:id="lblStatus" text="Status: On going" style="-fx-font-size:14px;"/>
+            <Label text="History: "/>
+            <ListView fx:id="moveHistoryList" VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Undo" prefWidth="110" onAction="#handleUndo"/>
+                <Button text="Redo" prefWidth="110" onAction="#handleRedo"/>
+            </HBox>
+            <Button text="Replay" prefWidth="230" onAction="#handleNewGame"/>
+            <Button text="Back to Menu" prefWidth="230" onAction="#handleBackToMenu"/>
+        </VBox>
+    </right>
+</BorderPane>

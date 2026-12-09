@@ -1,0 +1,48 @@
+.root {
+    -fx-background-color: #2b2926;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.label {
+    -fx-text-fill: #f0f0f0;
+}
+
+.button {
+    -fx-background-color: #4a4640;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #635e56;
+}
+
+.button:pressed {
+    -fx-background-color: #769656;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.list-view {
+    -fx-background-color: #36332f;
+    -fx-control-inner-background: #36332f;
+    -fx-background-radius: 6px;
+    -fx-border-color: #4a4640;
+    -fx-border-radius: 6px;
+}
+
+.list-cell {
+    -fx-text-fill: #e8e6e3;
+    -fx-padding: 6px 10px;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: #769656;
+    -fx-text-fill: #ffffff;
+}

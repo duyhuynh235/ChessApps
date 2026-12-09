@@ -1,20 +1,12 @@
 package com.chess.engine;
 
-import static com.chess.model.PieceColor.WHITE;
-
-import java.nio.file.attribute.PosixFileAttributeView;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import com.chess.exception.GameOverException;
 import com.chess.exception.InvalidMoveException;
-import com.chess.model.Board;
-import com.chess.model.GameResult;
-import com.chess.model.GameState;
-import com.chess.model.GameStatus;
-import com.chess.model.Move;
-import com.chess.model.PieceColor;
-import com.chess.model.Position;
+import com.chess.model.*;
 
 public class GameEngine {
     private GameState state;
@@ -25,7 +17,7 @@ public class GameEngine {
     private UndoManager undoManager = new UndoManager();
 
     public GameEngine() {
-        state = GameState.newGame();
+        startNewGame();
     }
 
     public void startNewGame() {
@@ -56,10 +48,10 @@ public class GameEngine {
             throw new InvalidMoveException("Illegal move");
         undoManager.saveState(state);   
         executor.executeMove(state, matchedMoves);
-        updataGameStatus();
+        updateGameStatus();
     }
 
-    private void updataGameStatus() {
+    private void updateGameStatus() {
         Board board = state.getBoard();
         PieceColor turn = state.getCurrentTurnColor();
 
@@ -99,7 +91,7 @@ public class GameEngine {
             return false;
         }
         state = undoManager.undo(state);
-        updataGameStatus();
+        updateGameStatus();
         return true;
     }
     public boolean redo(){
@@ -107,8 +99,27 @@ public class GameEngine {
             return false;
         }
         state = undoManager.redo(state);
-        updataGameStatus();
+        updateGameStatus();
         return true;
     }
 
+    public Piece getPieceAt(Position pos) {
+        return state.getBoard().getPiece(pos);
+    }
+
+    public PieceColor getCurrentTurn() {
+        return state.getCurrentTurnColor();
+    }
+
+    public GameStatus getStatus() {
+        return status;
+    }
+
+    public GameResult getResult() {
+        return result;
+    }
+
+    public List<Move> getMoveHistory() {
+        return Collections.unmodifiableList(state.getMoveHistory());
+    }
 }

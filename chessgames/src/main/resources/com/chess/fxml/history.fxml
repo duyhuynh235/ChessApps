@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.chess.ui.controller.HistoryController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <top>
+        <Label text="Game History"
+               BorderPane.alignment="CENTER"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;">
+            <BorderPane.margin>
+                <Insets bottom="15"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+
+    <center>
+        <ListView fx:id="historyListView"/>
+    </center>
+
+    <bottom>
+        <HBox spacing="12" alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="15"/>
+            </BorderPane.margin>
+            <Button text="Replay" prefWidth="130" onAction="#handleReplay"/>
+            <Button text="Delete" prefWidth="130" onAction="#handleDelete"/>
+            <Button text="Back to Menu" prefWidth="130" onAction="#handleBackToMenu"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
