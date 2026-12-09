@@ -1,6 +1,7 @@
 module com.chess {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.media;
     requires com.google.gson;
     requires javafx.graphics;
 
