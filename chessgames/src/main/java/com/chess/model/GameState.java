@@ -81,17 +81,17 @@ public class GameState {
                         originalCapturedPosition.getCol());
                 copiedCaptured = Board.createStandardPiece(originalCaptured.getColor(), originalCaptured.getType(),
                         copiedCapturePosition);
-                Move copiedMove = new Move(
-                        copiedFrom,
-                        copiedTo,
-                        copiedMoved,
-                        copiedCaptured,
-                        moves.isEnPassant(),
-                        moves.getPromotion(),
-                        moves.isKingSideCastle(),
-                        moves.isQueenSideCastle());
-                copy.moveHistory.add(copiedMove);
             }
+            Move copiedMove = new Move(
+                    copiedFrom,
+                    copiedTo,
+                    copiedMoved,
+                    copiedCaptured,
+                    moves.isEnPassant(),
+                    moves.getPromotion(),
+                    moves.isKingSideCastle(),
+                    moves.isQueenSideCastle());
+            copy.moveHistory.add(copiedMove);
 
         }
         return copy;
