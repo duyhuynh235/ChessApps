@@ -5,6 +5,7 @@ import com.chess.model.*;
 import com.chess.storage.GameHistoryManager;
 import com.chess.ui.SceneManager;
 import com.chess.ui.component.ChessBoardView;
+import com.chess.util.SoundManager;
 import com.chess.ui.component.PromotionDialog;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.NumberBinding;
@@ -67,6 +68,7 @@ public class GameBoardController {
         if(!matchingMoves.isEmpty()){
             Move chosenMove = (matchingMoves.size() > 1) ? askPromotionChoice(matchingMoves) : matchingMoves.get(0);
             engine.makeMove(chosenMove);
+            playMoveSound(chosenMove);
             clearSelection();
             refreshUI();
             checkGameOver();
@@ -119,6 +121,23 @@ public class GameBoardController {
         }
         if (!history.isEmpty()) {
             moveHistoryList.scrollTo(history.size() - 1);
+        }
+    }
+
+    private void playMoveSound(Move move) {
+        GameStatus status = engine.getStatus();
+        if (status == GameStatus.CHECKMATE || status == GameStatus.STALEMATE || status == GameStatus.DRAW) {
+            SoundManager.playCheckmate();
+        } else if (status == GameStatus.CHECK) {
+            SoundManager.playCheck();
+        } else if (move.getPromotion() != null) {
+            SoundManager.playPromote();
+        } else if (move.isKingSideCastle() || move.isQueenSideCastle()) {
+            SoundManager.playCastle();
+        } else if (move.getCaptured() != null) {
+            SoundManager.playCapture();
+        } else {
+            SoundManager.playMove();
         }
     }
 
