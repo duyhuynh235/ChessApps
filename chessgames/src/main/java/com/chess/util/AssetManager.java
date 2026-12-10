@@ -69,7 +69,7 @@ public class AssetManager {
     }
 
     public static String getPieceUnicode(PieceColor color, PieceType type){
-        if(color == PieceColor.WHITE){
+        if(color == PieceColor.BLACK){
             switch (type) {
                 case KING:   return "♔";
                 case QUEEN:  return "♕";

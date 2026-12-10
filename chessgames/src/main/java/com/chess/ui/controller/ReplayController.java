@@ -1,9 +1,12 @@
 package com.chess.ui.controller;
 
+import com.chess.model.GameResult;
+import com.chess.model.GameStatus;
 import com.chess.replay.ReplayEngine;
 import com.chess.storage.GameRecord;
 import com.chess.ui.SceneManager;
 import com.chess.ui.component.ChessBoardView;
+import com.chess.util.ChessNotation;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.NumberBinding;
 import javafx.fxml.FXML;
@@ -47,10 +50,9 @@ public class ReplayController {
 
         replayEngine.loadGameFromStrings(rawMoves);
 
-        moveListView.getItems().clear();
-        for (int i = 0; i < rawMoves.size(); i++) {
-            moveListView.getItems().add((i + 1) + ". " + rawMoves.get(i));
-        }
+        GameStatus finalStatus = (record.getResult() == GameResult.WHITE_WIN || record.getResult() == GameResult.BLACK_WIN)
+                ? GameStatus.CHECKMATE : null;
+        moveListView.getItems().setAll(ChessNotation.formatMoveRows(replayEngine.getMoves(), finalStatus));
 
         refreshUI();
     }
@@ -68,8 +70,9 @@ public class ReplayController {
         btnLast.setDisable(!replayEngine.hasNext());
 
         if (current > 0) {
-            moveListView.getSelectionModel().select(current - 1);
-            moveListView.scrollTo(current - 1);
+            int rowIndex = (current - 1) / 2;
+            moveListView.getSelectionModel().select(rowIndex);
+            moveListView.scrollTo(rowIndex);
         } else {
             moveListView.getSelectionModel().clearSelection();
         }
