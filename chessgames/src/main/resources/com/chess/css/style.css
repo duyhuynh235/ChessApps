@@ -39,6 +39,8 @@
 
 .list-cell {
     -fx-text-fill: #e8e6e3;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 15px;
     -fx-padding: 6px 10px;
 }
 

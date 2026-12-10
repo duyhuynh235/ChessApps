@@ -5,6 +5,7 @@ import com.chess.model.*;
 import com.chess.storage.GameHistoryManager;
 import com.chess.ui.SceneManager;
 import com.chess.ui.component.ChessBoardView;
+import com.chess.util.ChessNotation;
 import com.chess.util.SoundManager;
 import com.chess.ui.component.PromotionDialog;
 import javafx.beans.binding.Bindings;
@@ -114,13 +115,10 @@ public class GameBoardController {
         lblTurn.setText("Turn: " +turnText);
         lblStatus.setText("Status: "  + engine.getStatus());
 
-        moveHistoryList.getItems().clear();
         List<Move> history = engine.getMoveHistory();
-        for (int i = 0; i < history.size(); i++) {
-            moveHistoryList.getItems().add((i+1) + ". " + history.get(i).toString());
-        }
-        if (!history.isEmpty()) {
-            moveHistoryList.scrollTo(history.size() - 1);
+        moveHistoryList.getItems().setAll(ChessNotation.formatMoveRows(history, engine.getStatus()));
+        if (!moveHistoryList.getItems().isEmpty()) {
+            moveHistoryList.scrollTo(moveHistoryList.getItems().size() - 1);
         }
     }
 
